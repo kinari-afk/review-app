@@ -62,6 +62,15 @@ function doPost(e) {
   }
 }
 
+// 動作確認用：ウェブアプリのURLをブラウザで開くと、この文字が表示される
+//   ・この文字が出る … 正しく公開されている（お客様のスマホからも記録できる）
+//   ・Googleのログイン画面が出る … 「アクセスできるユーザー」が「全員」になっていない
+//   （回答の中身は表示しない）
+function doGet() {
+  return ContentService.createTextOutput('OK：口コミアンケートの受付は動いています（' + SHEET_NAME + ' シートに記録します）')
+    .setMimeType(ContentService.MimeType.TEXT);
+}
+
 // シートがなければ作り、1行目に見出しを入れる
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
